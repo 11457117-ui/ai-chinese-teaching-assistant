@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>華語情境對話與角色扮演生成器｜智慧備課中心</title><style>
+:root{--orange:#ed873b;--deep:#d96d26;--pale:#fff0df;--cream:#fffbf6;--brown:#65442f;--ink:#40352e;--line:#f0dfcf;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;line-height:1.65}
+header{background:linear-gradient(120deg,#fff0df,#fffaf4);border-bottom:1px solid var(--line);padding:30px 20px}
+.wrap{max-width:980px;margin:auto;padding:0 18px}h1{margin:4px 0;color:var(--brown);font-size:clamp(25px,4vw,36px)}.eyebrow{color:var(--deep);font-weight:700;letter-spacing:.08em}
+main{padding:28px 0 56px}.intro{color:#75665b;margin:4px 0 18px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 5px 18px #65442f0a}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}@media(max-width:680px){.grid{grid-template-columns:1fr}}
+label{display:block;font-weight:650;margin:0 0 6px;color:var(--brown)}input,select,textarea{width:100%;border:1px solid #dfcdbb;border-radius:10px;padding:11px 12px;font:inherit;background:#fff;color:var(--ink)}textarea{min-height:100px;resize:vertical}
+.field{margin:0 0 14px}.checks{display:flex;flex-wrap:wrap;gap:10px 16px}.checks label{font-weight:500;display:flex;align-items:center;gap:7px}.checks input{width:auto}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}button,.btn{border:0;border-radius:10px;padding:11px 17px;background:var(--orange);color:white;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;display:inline-block}button:hover,.btn:hover{background:var(--deep)}button.secondary{background:#f7eee6;color:var(--brown)}button.secondary:hover{background:#f0dfcf}
+.output{min-height:220px;background:#fffaf4;white-space:pre-wrap;overflow-wrap:anywhere}.hint{font-size:13px;color:#806f62}.toplink{color:var(--deep);text-decoration:none;font-weight:650}footer{padding:20px;text-align:center;color:#907e70;font-size:13px}
+</style></head><body>
+<header><div class="wrap"><a class="toplink" href="../index.html">← 返回智慧備課中心首頁</a><div class="eyebrow">AI CHINESE TEACHING ASSISTANT</div><h1>華語情境對話與角色扮演生成器</h1><p class="intro">建立貼近生活的對話情境、角色任務卡與口語互動活動。</p></div></header>
+<main class="wrap"><section class="panel"><h2>設定教學需求</h2>
+<div class="field"><label>情境主題</label><input id="topic" placeholder="例如：在餐廳點餐、租屋看房"></div>
+<div class="field"><label>角色設定</label><textarea id="roles" placeholder="例如：學生 A 是顧客；學生 B 是服務人員"></textarea></div>
+<div class="grid"><div class="field"><label>程度</label><select id="level"><option>初級 A1–A2</option><option>中級 B1–B2</option><option>高級 C1–C2</option><option>依輸入內容判斷</option></select></div><div class="field"><label>角色人數</label><select id="num"><option>2 人</option><option>3 人</option><option>4 人</option></select></div>
+<div class="field"><label>對話長度</label><select id="length"><option>約 8–10 句</option><option>約 12–16 句</option><option>約 20 句</option></select></div><div class="field"><label>活動形式</label><select id="activity"><option>有提示的角色扮演</option><option>半開放式情境任務</option><option>自由對話挑戰</option></select></div></div>
+<div class="field"><label>目標詞彙／語法</label><textarea id="targets"></textarea></div>
+<div class="field"><label>補充要求</label><textarea id="extra"></textarea></div>
+<div class="actions"><button onclick="generate()">產生內容</button><button class="secondary" onclick="copyOutput()">複製結果</button><button class="secondary" onclick="clearAll()">清除重填</button></div></section>
+<section class="panel"><h2>生成結果</h2><p class="hint">可複製以下內容，交給 ChatGPT 等生成式 AI 進一步製作教材或教案。</p><textarea id="output" class="output" placeholder="完成設定後，按「產生內容」..."></textarea></section>
+</main><footer>智慧備課中心｜AI 輔助華語教學備課工具</footer><script>
+function val(id){return document.getElementById(id)?.value?.trim()||""}
+function checked(name){return [...document.querySelectorAll('input[name="'+name+'"]:checked')].map(x=>x.value)}
+function build(){return ""}
+function generate(){const out=build();document.getElementById('output').value=out;}
+async function copyOutput(){const t=document.getElementById('output').value;if(!t){alert('請先產生內容');return}try{await navigator.clipboard.writeText(t);alert('已複製！')}catch(e){document.getElementById('output').select();document.execCommand('copy');alert('已複製！')}}
+function clearAll(){document.querySelectorAll('input,textarea').forEach(x=>{if(x.type==='checkbox')x.checked=x.defaultChecked;else x.value=''});document.querySelectorAll('select').forEach(x=>x.selectedIndex=0);document.getElementById('output').value=''}
+function build(){return `請設計華語課堂情境對話與角色扮演活動。\n情境：${val('topic')}\n角色：${val('roles')}\n程度：${val('level')}；人數：${val('num')}；對話長度：${val('length')}；形式：${val('activity')}\n目標詞彙／語法：${val('targets')}\n補充要求：${val('extra')}\n請提供情境背景、角色任務卡（不同角色掌握不同資訊或目標）、自然口語示範對話、可替換句型、必須完成的溝通目標及同儕回饋檢核表。避免對話過度書面化，並讓學生有自行發揮的空間。`;}</script></body></html>
